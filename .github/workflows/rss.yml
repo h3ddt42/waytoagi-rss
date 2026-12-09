@@ -1,0 +1,51 @@
+name: Build WaytoAGI Picks RSS
+
+on:
+  schedule:
+    # 08:30 北京时间 = 00:30 UTC
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rss-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate feed
+        run: python waytoagi_picks_rss.py --days 14 --out waytoagi-picks.xml
+
+      - name: Sanity check
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('waytoagi-picks.xml').getroot()
+          items = root.find('channel').findall('item')
+          print(f'items={len(items)}')
+          assert len(items) > 0, 'feed has no items'
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add waytoagi-picks.xml
+          if git diff --cached --quiet; then
+            echo "No changes to feed"
+          else
+            git commit -m "chore: refresh WaytoAGI picks feed"
+            git push
+          fi
