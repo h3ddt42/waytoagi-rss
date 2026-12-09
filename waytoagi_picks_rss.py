@@ -24,9 +24,12 @@ import hashlib
 import html
 import http.client
 import json
+import os
 import re
 import ssl
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -59,21 +62,64 @@ def fetch(url: str, use_cache: bool = True, retries: int = 3, max_age: float = 3
             return cache_file.read_text(encoding="utf-8")
 
     last_err = None
+    partial = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             ctx = ssl.create_default_context()
-            with urllib.request.urlopen(req, timeout=30, context=ctx) as resp:
+            with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
                 raw = resp.read()
             text = raw.decode("utf-8", errors="replace")
             cache_file.write_text(text, encoding="utf-8")
             return text
-        except (urllib.error.URLError, ssl.SSLError, TimeoutError,
-                OSError, http.client.HTTPException) as e:
-            # IncompleteRead 属于 HTTPException，不走这里会直接中断整次生成
+        except http.client.IncompleteRead as e:
+            # 首页在 GitHub Actions 出口 IP 上偶发被截断，保留已收到的部分
+            if e.partial and (partial is None or len(e.partial) > len(partial)):
+                partial = e.partial
             last_err = e
             time.sleep(1.5 * (attempt + 1))
+        except (urllib.error.URLError, ssl.SSLError, TimeoutError,
+                OSError, http.client.HTTPException) as e:
+            last_err = e
+            time.sleep(1.5 * (attempt + 1))
+
+    # 兜底 1：改用 curl（GitHub Actions 上 urllib 会截断，curl 往往正常）
+    text = _fetch_via_curl(url, cache_file)
+    if text is not None:
+        return text
+
+    # 兜底 2：残缺数据里通常已经包含最新日期，宁可少几天也不要整次失败
+    if partial:
+        text = partial.decode("utf-8", errors="replace")
+        if len(text) > 1000:
+            print(f"  ! 使用残缺响应 {url} ({len(text)} 字符)", file=sys.stderr)
+            return text  # 不完整，故意不写缓存
+
     raise RuntimeError(f"抓取失败 {url}: {last_err}")
+
+
+def _fetch_via_curl(url: str, cache_file: Path) -> str | None:
+    """urllib 失败后的备用抓取方式。"""
+    fd, tmp_name = tempfile.mkstemp(prefix="waytoagi-", dir=str(CACHE_DIR))
+    os.close(fd)
+    tmp = Path(tmp_name)
+    cmd = ["curl", "-sSL", "--retry", "4", "--retry-all-errors",
+           "--connect-timeout", "15", "--max-time", "60", "-A", UA]
+    if sys.platform == "win32":
+        cmd.append("--ssl-no-revoke")  # 本机证书吊销服务器脱机
+    cmd += ["-o", str(tmp), url]
+    try:
+        cp = subprocess.run(cmd, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, timeout=120)
+        if cp.returncode == 0 and tmp.exists() and tmp.stat().st_size > 1000:
+            text = tmp.read_text(encoding="utf-8", errors="replace")
+            cache_file.write_text(text, encoding="utf-8")
+            return text
+    except (OSError, subprocess.SubprocessError):
+        pass
+    finally:
+        tmp.unlink(missing_ok=True)
+    return None
 
 
 # ---------------------------------------------------------------- 解析
