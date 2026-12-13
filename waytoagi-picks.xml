@@ -5,7 +5,7 @@
     <link>https://www.waytoagi.com/picks</link>
     <description>通往 AGI 之路 · 每日知识库更新（官网 picks 镜像）。仅含每日知识库更新，不含活动与赛事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 08:33:14 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 08:38:50 +0000</lastBuildDate>
     <generator>waytoagi_picks_rss.py</generator>
     <item>
       <title>[12月11日] 如何用 AI 做好真正的像素风游戏</title>
@@ -706,41 +706,6 @@
       <guid isPermaLink="false">waytoagi-pick-20261129-0</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0800</pubDate>
       <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/3b1c7c5573a303a541bc21e2-5f43f90435e7f37bc917d6610698a07181f6023e0c55a97b0a6bc0adce86bb42.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/ZY0twWDIEiISFbkv12vcTMImnuh">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月28日] 《系统设计核心精要：五张图讲透高并发架构》</title>
-      <link>https://www.waytoagi.com/kb/learning-path/ciefw6blhioudskciksczhejn9e</link>
-      <guid isPermaLink="false">waytoagi-pick-20261128-4</guid>
-      <pubDate>Sat, 28 Nov 2026 00:04:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/b77a80bc9315dcb4a47361c5-9f4a42dee22f2fe623d17c24f44e72c923ac87eaecfd84cece41e1d4e1bc3819.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/CieFw6BLhioUdskCiKsczHeJn9e">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月28日] 跨境电商焚诀+圣经，新手如何从0-1出海？</title>
-      <link>https://www.waytoagi.com/kb/columns/ltukwwl3mimw5eknywfceqeunsg</link>
-      <guid isPermaLink="false">waytoagi-pick-20261128-3</guid>
-      <pubDate>Sat, 28 Nov 2026 00:03:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/b251e6b31496a21858692d86-71cc766873be73ee7618aaf9679f51610f8af0cbfeb9f442daa61b39093abfa8.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/LtuKwwl3MiMW5eknywFceQeUnSg">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月28日] AI 是如何操作电脑和浏览器的？</title>
-      <link>https://www.waytoagi.com/kb/ai-agents/xy1vwdqbcigc3nkjb0dcfawznse</link>
-      <guid isPermaLink="false">waytoagi-pick-20261128-2</guid>
-      <pubDate>Sat, 28 Nov 2026 00:02:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/29601bcc0c181b055cb6fa09-dcec0d70619137c5a18c398b00259604f9c9cc441575975b6dd1e7d00d3156da.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/XY1vwDQbciGC3Nkjb0dcFawznSe">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月28日] 超简单 Google 视频生成大全：Gemini、Flow、Neon、Antigravity 和 Colab</title>
-      <link>https://www.waytoagi.com/kb/ai-video/xp84wfov2iyoo6kkk6tcsbydnef</link>
-      <guid isPermaLink="false">waytoagi-pick-20261128-1</guid>
-      <pubDate>Sat, 28 Nov 2026 00:01:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/12635a33c3f868a291e22d56-6d663cd49902999180e6ed819b66a23203e1f6ec0fd4dac708dfc0c42d3fed9c.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/Xp84wFOV2iYoO6kkK6tcsBYdnef">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月28日] 你给AI加的“聪明设计”，可能正在拖累它：从提示词、多智能体到上下文，企业Agent该如何做减法【AIE观察01】</title>
-      <link>https://www.waytoagi.com/kb/columns/ai-agent-aie-01</link>
-      <guid isPermaLink="false">waytoagi-pick-20261128-0</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/fd878f880c8edaf121b23403-769ed3068ced525543fd37351b583d00217214bd8d9fc6fea0493a4652157817.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/KOdEwjz3iiHpOKkaWHHc7LApnGe">飞书原文 ↗</a></p>]]></description>
     </item>
   </channel>
 </rss>
