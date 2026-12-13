@@ -39,6 +39,7 @@ from pathlib import Path
 
 BASE = "https://www.waytoagi.com"
 INDEX_URL = f"{BASE}/picks"
+FEED_URL = "https://h3ddt42.github.io/waytoagi-rss/waytoagi-picks.xml"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) waytoagi-picks-rss/1.0"
 CN_TZ = timezone(timedelta(hours=8))
 
@@ -287,6 +288,7 @@ def build_feed(days: list[tuple[str, str]], full: bool, use_cache: bool) -> tupl
         "  <channel>",
         "    <title>WaytoAGI 每日知识库更新</title>",
         f"    <link>{INDEX_URL}</link>",
+        f'    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml" />',
         "    <description>通往 AGI 之路 · 每日知识库更新（官网 picks 镜像）。"
         "仅含每日知识库更新，不含活动与赛事。</description>",
         "    <language>zh-CN</language>",
