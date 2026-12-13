@@ -315,7 +315,8 @@ def build_feed(days: list[tuple[str, str]], full: bool, use_cache: bool) -> tupl
         if e["category"]:
             parts.append(f"      <category>{html.escape(e['category'])}</category>")
         parts.append(f"      <description>{cdata(''.join(desc))}</description>")
-        parts.append(f"      <content:encoded>{cdata(body)}</content:encoded>")
+        if full:
+            parts.append(f"      <content:encoded>{cdata(body)}</content:encoded>")
         parts.append("    </item>")
 
     parts.append("  </channel>")
