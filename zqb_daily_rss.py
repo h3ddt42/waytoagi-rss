@@ -8,7 +8,7 @@
   文章页  https://zqb.cyol.com/pc/content/YYYYMM/DD/content_<id>.html
 
 用法：
-  python zqb_daily_rss.py                  # 最近 7 天，输出 zqb-daily.xml
+  python zqb_daily_rss.py                  # 最近 3 天，输出 zqb-daily.xml
   python zqb_daily_rss.py --days 3
   python zqb_daily_rss.py --no-full        # 只放标题+链接，不抓正文
   python zqb_daily_rss.py --refresh        # 忽略本地缓存
@@ -333,7 +333,7 @@ def build_feed(days: int, full: bool, use_cache: bool) -> tuple[str, dict]:
 
 def main():
     ap = argparse.ArgumentParser(description="生成中国青年报电子版 RSS")
-    ap.add_argument("--days", type=int, default=7, help="回溯天数（默认 7）")
+    ap.add_argument("--days", type=int, default=3, help="回溯天数（默认 3）")
     ap.add_argument("--out", default="zqb-daily.xml", help="输出文件路径")
     ap.add_argument("--no-full", action="store_true", help="不抓正文，只放标题/链接")
     ap.add_argument("--refresh", action="store_true", help="忽略本地缓存重新抓取")
