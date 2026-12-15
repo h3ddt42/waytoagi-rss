@@ -27,7 +27,7 @@ jobs:
 
       - name: Generate feed
         # 只放标题/封面/摘要，不塞全文：全文 feed 达 13MB，Inoreader 等阅读器拉取会超时/截断
-        run: python waytoagi_picks_rss.py --days 14 --no-full --out waytoagi-picks.xml
+        run: python waytoagi_picks_rss.py --days 14 --out waytoagi-picks.xml
 
       - name: Sanity check
         run: |

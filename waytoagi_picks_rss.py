@@ -44,6 +44,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) waytoagi-picks-rss/1.0"
 CN_TZ = timezone(timedelta(hours=8))
 
 CACHE_DIR = Path(__file__).resolve().parent / ".cache" / "waytoagi"
+MAX_BODY_BYTES = 4800  # 每篇正文上限，107 篇约 1MB，Inoreader 可稳定拉取
 
 
 # ---------------------------------------------------------------- 抓取
@@ -218,9 +219,63 @@ def parse_article(page: str) -> dict:
         body = page[i:j]
         body = SCRIPT_RE.sub("", body)
         body = re.sub(r"<nav\b.*?</nav>", "", body, flags=re.S | re.I)
-        out["content"] = absolutize(body).strip()
+        out["content"] = truncate_html(clean_body(body), MAX_BODY_BYTES)
 
     return out
+
+
+def clean_body(body: str) -> str:
+    """剥掉站内全文页的渲染垃圾（SVG / style / 属性），只留可读正文。
+
+    站内页是飞书文档的 SSR 渲染，单篇 HTML 可达 600KB，其中 80% 是
+    SVG 图标和 data-* / class 属性；真正文字很小。Inoreader 拉不动
+    13MB 的 feed，就是这些垃圾撑起来的。
+    """
+    for tag in ("script", "style", "svg", "nav", "noscript"):
+        body = re.sub(rf"<{tag}\b.*?</{tag}>", "", body, flags=re.S | re.I)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    # 去掉文章页自带的 header（标题+摘要已在 description 里，避免重复）
+    body = re.sub(r"<header\b.*?</header>", "", body, flags=re.S | re.I)
+
+    def strip_attrs(m: re.Match) -> str:
+        tag = m.group(1).lower()
+        attrs = m.group(2) or ""
+        keep = []
+        if tag in ("a", "img"):
+            for name, val in re.findall(r'([\w-]+)\s*=\s*"([^"]*)"', attrs):
+                if (tag == "a" and name in ("href", "title")) or \
+                   (tag == "img" and name in ("src", "alt")):
+                    keep.append(f'{name}="{html.escape(val, quote=True)}"')
+        end = " />" if tag in ("img", "br", "hr") else ">"
+        return "<" + tag + (" " + " ".join(keep) if keep else "") + end
+
+    body = re.sub(r"<([A-Za-z][\w-]*)([^>]*?)/?>", strip_attrs, body)
+    body = re.sub(r"[ \t]{2,}", " ", body)
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return absolutize(body).strip()
+
+
+def truncate_html(s: str, max_bytes: int) -> str:
+    """按 UTF-8 字节数截断，尽量落在完整标签边界，避免半个汉字。"""
+    if len(s.encode("utf-8")) <= max_bytes:
+        return s
+    total, idx = 0, 0
+    for i, ch in enumerate(s):
+        total += len(ch.encode("utf-8"))
+        if total > max_bytes:
+            idx = i
+            break
+    head = s[:idx]
+    best = 0
+    for pat in (r"</p>", r"</li>", r"</h[1-6]>", r"</div>", r"</span>"):
+        found = list(re.finditer(pat, head, re.I))
+        if found:
+            best = max(best, found[-1].end())
+    if best > len(head) * 0.7:
+        head = head[:best]
+    elif "<" in head:
+        head = head[:head.rfind("<")]
+    return head + "\n<p><em>… 本文较长，点上方「原文链接」看完整版。</em></p>"
 
 
 # ---------------------------------------------------------------- 生成
@@ -302,8 +357,12 @@ def build_feed(days: list[tuple[str, str]], full: bool, use_cache: bool) -> tupl
             desc.append(f'<p><img src="{html.escape(e["cover"])}" alt="" /></p>')
         if e["summary"]:
             desc.append(f"<p>{html.escape(e['summary'])}</p>")
-        if not e["has_site"]:
+        # 关键：正文直接进 description，Inoreader 等阅读器显示的就是它
+        if e["content"]:
+            desc.append(e["content"])
+        elif not e["has_site"]:
             desc.append("<p><em>该条目仅在飞书发布，正文请点标题查看。</em></p>")
+        desc.append(f'<p><a href="{html.escape(e["link"])}">📖 阅读原文</a></p>')
         if e["feishu"]:
             desc.append(f'<p><a href="{html.escape(e["feishu"])}">飞书原文 ↗</a></p>')
 
