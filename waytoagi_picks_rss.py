@@ -219,7 +219,9 @@ def parse_article(page: str) -> dict:
         body = page[i:j]
         body = SCRIPT_RE.sub("", body)
         body = re.sub(r"<nav\b.*?</nav>", "", body, flags=re.S | re.I)
-        out["content"] = truncate_html(clean_body(body), MAX_BODY_BYTES)
+        # 用户要在阅读器内读全文：保留完整正文，不再按字节截断。
+        # 渲染垃圾（SVG/style/属性）已在 clean_body 里剥掉，体积可控。
+        out["content"] = clean_body(body)
 
     return out
 
@@ -355,18 +357,21 @@ def build_feed(days: list[tuple[str, str]], full: bool, use_cache: bool) -> tupl
         desc = []
         if e["cover"]:
             desc.append(f'<p><img src="{html.escape(e["cover"])}" alt="" /></p>')
-        if e["summary"]:
-            desc.append(f"<p>{html.escape(e['summary'])}</p>")
-        # 关键：正文直接进 description，Inoreader 等阅读器显示的就是它
+        # 正文直接进 description —— FeedMe 等阅读器显示的就是它。
+        # 有正文时不再重复放 summary（正文开头已含同样内容），避免冗余。
         if e["content"]:
             desc.append(e["content"])
-        elif not e["has_site"]:
-            desc.append("<p><em>该条目仅在飞书发布，正文请点标题查看。</em></p>")
+        else:
+            if e["summary"]:
+                desc.append(f"<p>{html.escape(e['summary'])}</p>")
+            if not e["has_site"]:
+                desc.append("<p><em>该条目仅在飞书发布，正文请点标题查看。</em></p>")
         desc.append(f'<p><a href="{html.escape(e["link"])}">📖 阅读原文</a></p>')
         if e["feishu"]:
             desc.append(f'<p><a href="{html.escape(e["feishu"])}">飞书原文 ↗</a></p>')
 
-        body = e["content"] or "".join(desc)
+        # 正文只写一份：description 不放 content:encoded，否则体积翻倍到 9MB
+        body = ""
 
         parts.append("    <item>")
         parts.append(f"      <title>{html.escape(e['title'])}</title>")
@@ -376,8 +381,7 @@ def build_feed(days: list[tuple[str, str]], full: bool, use_cache: bool) -> tupl
         if e["category"]:
             parts.append(f"      <category>{html.escape(e['category'])}</category>")
         parts.append(f"      <description>{cdata(''.join(desc))}</description>")
-        if full:
-            parts.append(f"      <content:encoded>{cdata(body)}</content:encoded>")
+        # 不再输出 content:encoded：正文已在 description 里，重复会让体积翻倍。
         parts.append("    </item>")
 
     parts.append("  </channel>")
