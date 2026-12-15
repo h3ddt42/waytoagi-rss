@@ -29,7 +29,7 @@ jobs:
         run: python waytoagi_picks_rss.py --days 14 --out waytoagi-picks.xml
 
       - name: Generate China Youth Daily feed
-        run: python zqb_daily_rss.py --days 7 --out zqb-daily.xml
+        run: python zqb_daily_rss.py --days 3 --out zqb-daily.xml
 
       - name: Sanity check
         run: |
