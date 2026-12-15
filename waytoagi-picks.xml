@@ -6,8 +6,57 @@
     <atom:link href="https://h3ddt42.github.io/waytoagi-rss/waytoagi-picks.xml" rel="self" type="application/rss+xml" />
     <description>通往 AGI 之路 · 每日知识库更新（官网 picks 镜像）。仅含每日知识库更新，不含活动与赛事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 14:39:48 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:13:21 +0000</lastBuildDate>
     <generator>waytoagi_picks_rss.py</generator>
+    <item>
+      <title>[12月14日] 100 个 AI 运镜提示词完整版（H3 实测）</title>
+      <link>https://wcn8cliso7ii.feishu.cn/wiki/BL57waNEFibw5HkmlAacfwH2n6g</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-6</guid>
+      <pubDate>Mon, 14 Dec 2026 00:06:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/d10cd0e74454fd75d1794224-3d54130e139ca07f3cc3d3ec2b9fc14880a95adae3a3be714ffc62610599027d.webp" alt="" /></p><p><em>该条目仅在飞书发布，正文请点标题查看。</em></p><p><a href="https://wcn8cliso7ii.feishu.cn/wiki/BL57waNEFibw5HkmlAacfwH2n6g">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] 如何用 AI 智能体把任何东西学到可怕的好（Claude、ChatGPT、Gemini、Grok）</title>
+      <link>https://www.waytoagi.com/kb/columns/ai-claude-chatgpt-gemini-grok</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-5</guid>
+      <pubDate>Mon, 14 Dec 2026 00:05:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/afb682e0b3c707e25ceef476-b5c482ae7c76ab9ccecc0c0053e8afbb2c180921fe7055613ee0ac49a15e1c4d.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/G7vrwHjmDiQsJTkrljfchWrPn6e">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] 讲透 Agent Memory：从怎么记，到为什么需要“做梦” （A)</title>
+      <link>https://www.waytoagi.com/kb/columns/agent-memory-a</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-4</guid>
+      <pubDate>Mon, 14 Dec 2026 00:04:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/687050f4cba8b17c9cacd102-3af89ae337742ce215fb10d0856f80dadd0b5657fd3ba99dae36b22fb284c66d.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/KcpawFX4Qi4eN5kFoG2cfLprnBg">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] 分享 5 个方法，让 AI 1:1 复刻任意网页/APP</title>
+      <link>https://www.waytoagi.com/kb/columns/5-ai-1-1-app</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-3</guid>
+      <pubDate>Mon, 14 Dec 2026 00:03:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/218a558e0851a5dde05a3058-232f58999bdf84d3a3b233c59f2b833879b6ed42250b0d61521759812ddb1309.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/VgSIw3cLci3nHdkAEkscKRbbnyb">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] 烧掉6亿token，我决定开源1个专为GPT 6.3 Astra而生的3D PPT Skill</title>
+      <link>https://www.waytoagi.com/kb/columns/6-token-1-gpt-6-3-astra</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-2</guid>
+      <pubDate>Mon, 14 Dec 2026 00:02:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/df42a92281eb676b8805630c-95af09050ace4c63fc71f556b9b0c364dd01d2c7c4eec50589462904bf3fdcff.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/GpPhwpe6GiucZekvdNLc2Cqjnde">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] AI 视频的下一个竞争壁垒是审美｜第二弹：19 种顶级画风，附完整提示词</title>
+      <link>https://www.waytoagi.com/kb/columns/ai-19</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-1</guid>
+      <pubDate>Mon, 14 Dec 2026 00:01:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/42ade762d201ebf1438c7d19-34071a7fa27f3727034956495ca632681220f4e77026843028c70113115d381b.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/HZacwvbYdisY6lkdlwgcJWBLn5f">飞书原文 ↗</a></p>]]></description>
+    </item>
+    <item>
+      <title>[12月14日] 一些 UX 设计的常用原则</title>
+      <link>https://www.waytoagi.com/kb/columns/exnfw1mlxigttgkvkkscqnjhnlf</link>
+      <guid isPermaLink="false">waytoagi-pick-20261214-0</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/464438b61f3405a3d8ab6015-c8b7931ba71113bf709d77f5613721a7cf402503d4e6ae45ccb1fac66c84195d.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/EXnfw1MlxiGttgkVKKScQnJHnlf">飞书原文 ↗</a></p>]]></description>
+    </item>
     <item>
       <title>[12月13日] 为 AI 智能体做有效的上下文工程</title>
       <link>https://www.waytoagi.com/kb/ai-agents/effective-context-engineering-ai-agents</link>
@@ -707,55 +756,6 @@
       <guid isPermaLink="false">waytoagi-pick-20261201-0</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 +0800</pubDate>
       <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/91caf4d8bf66e2c685fd482e-ca0fd2a1067157f7432ec7fd30fbc5542f9cf5b00e346279b25eddcd3a90d7c3.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/QBBjw2c2MiEduEkwXsYczb0Dndd">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 陪朋友逛吃一天，我顺手用 TRAE小助理 2.0 搓了个 86 家中转站监控网关</title>
-      <link>https://www.waytoagi.com/kb/columns/trae-2-0-86</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-6</guid>
-      <pubDate>Mon, 30 Nov 2026 00:06:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/0bd46bbb4c6c6b6ad3186e5b-f8cdab99ff82d760ecb05542091a0fafca4f54867e6b40251d4ef590b60f9f01.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/Kj2UwGKJHiLWVSkyGQWctYd5nfc">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 公开1个能给你任何常用Agent装上AI视频工作流的新技巧</title>
-      <link>https://www.waytoagi.com/kb/columns/1-agent-ai</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-5</guid>
-      <pubDate>Mon, 30 Nov 2026 00:05:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/a110aede0f8127bf715c2d04-caa759c8c4b010df1c0006372cf125a975a14920f8b5794cc765c7c0ee59f801.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/D5PTwPrDUifsWGkHazyc7ObEnof">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 我如何0粉0投放30天起一个近千万播放的护肤类爆款账号</title>
-      <link>https://www.waytoagi.com/kb/columns/0-0-30</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-4</guid>
-      <pubDate>Mon, 30 Nov 2026 00:04:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/bf299ab76b3fc60679cce2f9-d1cdc9aad02c94c6445da081b550f6bfe989c7eb13d10bdf63b576a6157c99de.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/FkBvw10Ghin3x3kBWrQcu1MCnSc">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 模型越来越便宜，为什么企业AI账单反而越来越贵？Agent时代，钱到底该花在哪里？【AIE观察03】</title>
-      <link>https://www.waytoagi.com/kb/columns/ai-agent-aie-03</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-3</guid>
-      <pubDate>Mon, 30 Nov 2026 00:03:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/b353d8346fd3c198d00bfea3-64109b19b030f910715f24e1c20bc1cfe67318495aa297e2fd740eb3d677e89b.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/OWqrwuugRiUAPOknQm2cmYrxnYc">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] AI编程的下半场：代码生成已经过剩，评审、测试与验收正在成为瓶颈【AIE观察02】</title>
-      <link>https://www.waytoagi.com/kb/columns/ai-aie-02</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-2</guid>
-      <pubDate>Mon, 30 Nov 2026 00:02:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/78c653b3cd96cc597e8226a2-4a3e11c1c657aae20694d9fb604ee914274d3812ffd504de822bbca2f9165cc1.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/I2N7wnS2fipGttkqr5TcllplnTe">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 瓦卡奖 / 新超创大会 三天内容全记录</title>
-      <link>https://www.waytoagi.com/kb/columns/eeezwnpllinhi8keeiwcqmalntb</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-1</guid>
-      <pubDate>Mon, 30 Nov 2026 00:01:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/3f023b459cf2114cdcecbf70-c4ec816cc3680e6e73b48055729fe29411c456fb2624ea8f377834e5a6365ff8.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/EEEZwnPlLiNhi8keEIwcQmALnTb">飞书原文 ↗</a></p>]]></description>
-    </item>
-    <item>
-      <title>[11月30日] 12月12日｜2026魔搭开发者大会，我们上海见！</title>
-      <link>https://www.waytoagi.com/kb/columns/12-12-2026</link>
-      <guid isPermaLink="false">waytoagi-pick-20261130-0</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0800</pubDate>
-      <description><![CDATA[<p><img src="https://www.waytoagi.com/api/uploads/pick-covers/6250e16415ed05af1fe217e0-81bbb3877877ea736d98df6f7cc617cdcd4818cb8f90143f42069c01c7e2ebab.webp" alt="" /></p><p><a href="https://waytoagi.feishu.cn/wiki/PBbFwXsfAiGoA2k0OGQcI4hZnKg">飞书原文 ↗</a></p>]]></description>
     </item>
   </channel>
 </rss>
