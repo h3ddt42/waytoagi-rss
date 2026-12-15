@@ -7,10 +7,20 @@
 启用 GitHub Pages 后：
 
 ```
+WaytoAGI 每日知识库更新：
 https://h3ddt42.github.io/waytoagi-rss/waytoagi-picks.xml
+
+中国青年报 · 每日电子版（全部版面，含正文）：
+https://h3ddt42.github.io/waytoagi-rss/zqb-daily.xml
 ```
 
-把这个地址粘进 Inoreader 的「添加订阅」即可。
+把地址粘进阅读器的「添加订阅」即可。
+
+## 中国青年报 RSS（zqb_daily_rss.py）
+
+- 数据来源：`https://zqb.cyol.com/pc/layout/YYYYMM/DD/node_NN.html`（版面页，01 版里能拿到全部版面）与 `https://zqb.cyol.com/pc/content/YYYYMM/DD/content_<id>.html`（文章页）。
+- 抓取最近 7 天（`--days 7`）的全部版面文章：标题、作者、版面（category）、正文 HTML 与图片。
+- 与 WaytoAGI 一样，自动任务每天 08:30（北京时间）重建，正文直接写入 `description`，完整不截断。
 
 ## 工作原理
 
