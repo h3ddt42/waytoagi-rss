@@ -1,4 +1,4 @@
-name: Build WaytoAGI Picks RSS
+name: Build RSS Feeds
 
 on:
   schedule:
@@ -25,28 +25,31 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate feed
-        # 只放标题/封面/摘要，不塞全文：全文 feed 达 13MB，Inoreader 等阅读器拉取会超时/截断
+      - name: Generate WaytoAGI feed
         run: python waytoagi_picks_rss.py --days 14 --out waytoagi-picks.xml
+
+      - name: Generate China Youth Daily feed
+        run: python zqb_daily_rss.py --days 7 --out zqb-daily.xml
 
       - name: Sanity check
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
-          root = ET.parse('waytoagi-picks.xml').getroot()
-          items = root.find('channel').findall('item')
-          print(f'items={len(items)}')
-          assert len(items) > 0, 'feed has no items'
+          for f in ('waytoagi-picks.xml', 'zqb-daily.xml'):
+              root = ET.parse(f).getroot()
+              items = root.find('channel').findall('item')
+              print(f'{f}: items={len(items)}')
+              assert len(items) > 0, f'{f} has no items'
           PY
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add waytoagi-picks.xml
+          git add waytoagi-picks.xml zqb-daily.xml
           if git diff --cached --quiet; then
-            echo "No changes to feed"
+            echo "No changes to feeds"
           else
-            git commit -m "chore: refresh WaytoAGI picks feed"
+            git commit -m "chore: refresh RSS feeds"
             git push
           fi
