@@ -6,7 +6,7 @@
     <atom:link href="https://h3ddt42.github.io/waytoagi-rss/waytoagi-picks.xml" rel="self" type="application/rss+xml" />
     <description>通往 AGI 之路 · 每日知识库更新（官网 picks 镜像）。仅含每日知识库更新，不含活动与赛事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:10:10 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 19:44:15 +0000</lastBuildDate>
     <generator>waytoagi_picks_rss.py</generator>
     <item>
       <title>[12月14日] 100 个 AI 运镜提示词完整版（H3 实测）</title>
