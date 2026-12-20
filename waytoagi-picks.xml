@@ -6,7 +6,7 @@
     <atom:link href="https://h3ddt42.github.io/waytoagi-rss/waytoagi-picks.xml" rel="self" type="application/rss+xml" />
     <description>通往 AGI 之路 · 每日知识库更新（官网 picks 镜像）。仅含每日知识库更新，不含活动与赛事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 05:32:45 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 05:26:28 +0000</lastBuildDate>
     <generator>waytoagi_picks_rss.py</generator>
     <item>
       <title>[12月18日] Anthropic 最新实践指南：迈向 AI Native 软件开发生命周期（SDLC）的三个关键步骤</title>
